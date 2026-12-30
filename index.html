@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,10 +7,10 @@
 <title>Prueba de ciberseguridad</title>
 </head>
 <body>
+
 <h2>Prueba de ciberseguridad</h2>
 
-<p>Esta página consultará tu ciberseguridad sin acceder a datos privados
-si aceptas participar.</p>
+<p>Esta página te permite consultar tu IP pública.</p>
 
 <button onclick="consultarIP()">
 Acepto y consultar mi ciberseguridad
@@ -17,26 +18,62 @@ Acepto y consultar mi ciberseguridad
 
 <p id="resultado"></p>
 
+<div id="consentimiento" style="display:none; margin-top:20px; padding:15px; border:1px solid #888; border-radius:12px;">
+
+<h3>¿Quieres compartir tu resultado?</h3>
+
+<p>¿Aceptas compartir tu IP pública con la persona que te envió este enlace?</p>
+
+<button onclick="aceptarCompartir()">
+Sí, acepto
+</button>
+
+<button onclick="rechazarCompartir()">
+No, gracias
+</button>
+
+<p id="respuesta"></p>
+
+</div>
+
 <script>
 async function consultarIP() {
   const resultado = document.getElementById("resultado");
+  const consentimiento = document.getElementById("consentimiento");
+
   resultado.textContent = "Consultando...";
+  consentimiento.style.display = "none";
 
   try {
     const respuesta = await fetch(
       "https://api.ipify.org?format=json"
     );
+
     const datos = await respuesta.json();
+
     resultado.textContent = "Tu IP pública: " + datos.ip;
+
+    consentimiento.style.display = "block";
+
   } catch {
     resultado.textContent = "No se pudo consultar la IP.";
   }
 }
+
+function aceptarCompartir() {
+  document.getElementById("respuesta").textContent =
+    "Has aceptado compartir el resultado. Puedes copiar tu IP y compartirla voluntariamente.";
+}
+
+function rechazarCompartir() {
+  document.getElementById("respuesta").textContent =
+    "No se compartirá ningún dato.";
+}
 </script>
-  <p>
-  <a href="panel.html">
-    Abrir panel de seguridad
-  </a>
-  </p>
+
+<p>
+<a href="panel.html">Abrir panel de seguridad</a>
+</p>
+
 </body>
 </html>
