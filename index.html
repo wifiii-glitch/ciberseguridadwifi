@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba de ciberseguridad</title>
+</head>
+<body>
+<h2>Prueba de ciberseguridad</h2>
+
+<p>Esta página consultará tu IP pública
+si aceptas participar.</p>
+
+<button onclick="consultarIP()">
+Acepto y consultar mi IP
+</button>
+
+<p id="resultado"></p>
+
+<script>
+async function consultarIP() {
+  const resultado = document.getElementById("resultado");
+  resultado.textContent = "Consultando...";
+
+  try {
+    const respuesta = await fetch(
+      "https://api.ipify.org?format=json"
+    );
+    const datos = await respuesta.json();
+    resultado.textContent = "Tu IP pública: " + datos.ip;
+  } catch {
+    resultado.textContent = "No se pudo consultar la IP.";
+  }
+}
+</script>
+</body>
+</html>
