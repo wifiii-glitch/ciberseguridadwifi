@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de ciberseguridad</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial;
+  padding: 25px;
+}
+.card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+h1 { color: #60a5fa; }
+small { color: #94a3b8; }
+</style>
+</head>
+<body>
+
+<h1>🔐 Panel de seguridad</h1>
+<p>Monitorización de demostración</p>
+
+<div class="card">
+  <h3>Estado del sistema</h3>
+  <p>🟢 Funcionando</p>
+  <small>Datos ficticios para aprendizaje</small>
+</div>
+
+<div class="card">
+  <h3>Última prueba</h3>
+  <p>IP de ejemplo: 203.0.113.25</p>
+  <p>Estado: Autorizada (simulada)</p>
+  <p>Ubicación: No disponible</p>
+</div>
+
+</body>
+</html>
